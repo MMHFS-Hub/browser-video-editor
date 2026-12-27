@@ -22,8 +22,6 @@ There is nothing to install, no account and no server: the files never leave the
 
 Close the tab and come back tomorrow: the film is still there.
 
-Saving is quick: on a MacBook with an M4 Pro chip, this 24 second film in 1080p was written in 2.7 seconds.
-
 | Colour wheels, scope and an Urdu title                 | The same film as a reel                               | On a phone                                |
 | ------------------------------------------------------ | ----------------------------------------------------- | ----------------------------------------- |
 | ![A night scene with colour settings](docs/night.webp) | ![A tall picture with a scissors cut](docs/reel.webp) | ![The editor on a phone](docs/phone.webp) |
