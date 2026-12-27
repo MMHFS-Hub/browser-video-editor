@@ -74,6 +74,11 @@ export function trimTo(side: "start" | "end") {
   if (list.length) edit((now) => list.reduce((all, clip) => trimClip(all, clip, side, at), now));
 }
 
+const NUMBERS = '600 14px "Barlow Condensed"';
+/** A canvas doesn't draw itself again when its font arrives. */
+const fontHere = createStore(false);
+void document.fonts.load(NUMBERS, "0123456789").then(() => fontHere.set(true));
+
 /** The yellow measuring tape above the tracks. */
 function Tape({
   left,
@@ -87,6 +92,7 @@ function Tape({
   fps: number;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const font = useStore(fontHere, (here) => here);
   useLayoutEffect(() => {
     const el = canvas.current;
     if (!el || !width) return;
@@ -102,7 +108,7 @@ function Tape({
       [0.1, 0.2, 0.5, 1, 2, 5, 10, 30, 60].find((n) => n * second >= 6.5 && every % n < 1e-6) ??
       every;
     c.fillStyle = "#1d1c1a";
-    c.font = '600 14px "Barlow Condensed"';
+    c.font = NUMBERS;
     c.textBaseline = "middle";
     const first = Math.floor(left / second / parts) * parts;
     for (let i = 0; ; i++) {
@@ -123,7 +129,7 @@ function Tape({
         c.fillText(text, x + 5, RULER / 2 + 0.5);
       }
     }
-  }, [left, width, scale, fps]);
+  }, [left, width, scale, fps, font]);
   return <canvas ref={canvas} className="tape" style={{ width, height: RULER }} />;
 }
 

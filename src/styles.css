@@ -159,10 +159,9 @@ select {
 
 .app {
   display: grid;
-  grid-template: "top top top" 52px "bin preview side" minmax(
-      0,
-      1fr
-    ) "line line line" auto / 268px minmax(0, 1fr) 304px;
+  grid-template:
+    "top top top" 52px "bin preview side" minmax(0, 1fr)
+    "line line line" auto / 268px minmax(0, 1fr) 304px;
   height: 100%;
   gap: 1px;
   background: var(--ink);
@@ -1358,10 +1357,9 @@ input[type="range"] {
 
 @media (max-width: 68rem) {
   .app {
-    grid-template: "top" 52px "preview" minmax(150px, 34dvh) "line" auto "bin" minmax(
-        0,
-        1fr
-      ) / minmax(0, 1fr);
+    grid-template:
+      "top" 52px "preview" minmax(150px, 34dvh) "line" auto "bin" minmax(0, 1fr)
+      / minmax(0, 1fr);
   }
 
   .app:has(.clip[data-chosen="true"]) {

@@ -6,6 +6,20 @@ import { dropFile, keepState, keptFile, keptFiles, keptState } from "./keep";
 import { forget, library, openFile } from "./library";
 import { seek } from "./player";
 
+/** A slow or shaky line gets three chances. */
+async function download(url: string): Promise<Blob> {
+  for (let i = 0; ; i++) {
+    try {
+      const answer = await fetch(url);
+      if (answer.ok) return await answer.blob();
+      throw new Error(`${url}: ${answer.status}`);
+    } catch (error) {
+      if (i === 2) throw error;
+      await new Promise((done) => setTimeout(done, 700 * (i + 1)));
+    }
+  }
+}
+
 /** Opens the files of a project, from this browser or, for the demo, from the site. */
 async function bringFiles(now: Project) {
   for (const { id, name } of now.assets) {
@@ -13,9 +27,7 @@ async function bringFiles(now: Project) {
     const demo = DEMO_FILES[id];
     library.set((all) => ({ ...all, [id]: { name, state: "opening" } }));
     try {
-      const blob = demo
-        ? await fetch(demo).then((answer) => (answer.ok ? answer.blob() : null))
-        : await keptFile(id);
+      const blob = demo ? await download(demo) : await keptFile(id);
       if (blob) {
         void openFile(id, name, blob);
         continue;
